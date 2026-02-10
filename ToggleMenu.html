@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Toggle Menu</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      header {
+        background: #6b6b6b;
+        padding: 12px 16px;
+      }
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #fff;
+      }
+
+      #menu-toggle {
+        background: #ff5c5c;
+        color: #fff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .menu-nav {
+        background: #6f7380;
+      }
+
+      .menu-nav a {
+        display: block;
+        padding: 10px 16px;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .menu-nav a:hover {
+        background: #5a5e6a;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      main {
+        padding: 20px;
+      }
+
+      .box {
+        border: 2px solid #7aa2ff;
+        border-radius: 10px;
+        padding: 20px;
+      }
+
+      .box h1 {
+        color: #5b79ff;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="top">
+        <h2>My Website</h2>
+        <button id="menu-toggle">☰ Open Menu</button>
+      </div>
+
+      <nav class="menu-nav hidden">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="box">
+        <h1>Welcome to Our Website</h1>
+        <p>~~~~~~~~~~~~~~~~~~~~~~~~~~~</p>
+        <p>~~~~~~~~~~~~~~~~~~~~~~~~~~~</p>
+      </div>
+    </main>
+
+    <script>
+      const button = document.querySelector("#menu-toggle");
+      const nav = document.querySelector(".menu-nav");
+
+      button.addEventListener("click", () => {
+        if (nav.classList.contains("hidden")) {
+          nav.classList.remove("hidden");
+          button.textContent = "✕ Close Menu";
+        } else {
+          nav.classList.add("hidden");
+          button.textContent = "☰ Open Menu";
+        }
+      });
+    </script>
+  </body>
+</html>
