@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Todo List</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f5f5f5;
+      }
+
+      .todo-container {
+        background: #fff;
+        max-width: 420px;
+        margin: 40px auto;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 0 2px #e0e0e0;
+      }
+
+      .todo-container h2 {
+        text-align: center;
+        margin-bottom: 16px;
+      }
+
+      .input-group {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      #new-todo {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+
+      #add-btn {
+        padding: 10px 16px;
+        background: #4f6cff;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      #add-btn:hover {
+        background: #3b56d6;
+      }
+
+      #todo-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .todo-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .todo-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .todo-item span {
+        color: #333;
+      }
+
+      .todo-item.completed span {
+        text-decoration: line-through;
+        opacity: 0.6;
+      }
+
+      .delete-btn {
+        background: #f04d3a;
+        color: #fff;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .delete-btn:hover {
+        background: #d63c2c;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="todo-container">
+      <h2>📝 My Todo List</h2>
+
+      <div class="input-group">
+        <input id="new-todo" placeholder="Enter a new todo..." />
+        <button id="add-btn">Add</button>
+      </div>
+
+      <ul id="todo-list">
+        <li class="todo-item">
+          <div class="todo-left">
+            <input type="checkbox" />
+            <span>Learn JavaScript DOM manipulation</span>
+          </div>
+          <button class="delete-btn">✕</button>
+        </li>
+        <li class="todo-item">
+          <div class="todo-left">
+            <input type="checkbox" />
+            <span>Practice event listeners</span>
+          </div>
+          <button class="delete-btn">✕</button>
+        </li>
+        <li class="todo-item completed">
+          <div class="todo-left">
+            <input type="checkbox" checked />
+            <span>Read the documentation</span>
+          </div>
+          <button class="delete-btn">✕</button>
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      const input = document.querySelector("#new-todo");
+      const addBtn = document.querySelector("#add-btn");
+      const todoList = document.querySelector("#todo-list");
+
+      addBtn.addEventListener("click", () => {
+        const text = input.value.trim();
+        if (!text) return;
+
+        const li = document.createElement("li");
+        li.className = "todo-item";
+        li.innerHTML = `
+    <div class="todo-left">
+      <input type="checkbox">
+      <span>${text}</span>
+    </div>
+    <button class="delete-btn">✕</button>
+  `;
+
+        todoList.appendChild(li);
+        input.value = "";
+        input.focus();
+      });
+
+      todoList.addEventListener("click", (e) => {
+        if (e.target.classList.contains("delete-btn")) {
+          e.target.closest("li").remove();
+        }
+      });
+
+      todoList.addEventListener("change", (e) => {
+        if (e.target.type === "checkbox") {
+          e.target.closest("li").classList.toggle("completed");
+        }
+      });
+    </script>
+  </body>
+</html>
